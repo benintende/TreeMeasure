@@ -20,7 +20,7 @@ on the same Wi-Fi (needs Python 3 and OpenSSL), run:
 Open the address it prints in Safari, continue past the certificate warning (the
 certificate is self-signed), then tap "Start camera and tilt sensor". Hold the phone upright.
 
-Not yet tested on a real iPhone.
+The camera and tilt sensor have been tried on an iPhone SE; accuracy has not been measured.
 
 ## Differences and known limits
 

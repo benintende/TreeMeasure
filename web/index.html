@@ -36,6 +36,7 @@ button{font:600 15px system-ui;color:#fff;border:0;border-radius:8px;height:48px
 #start{position:absolute;inset:0;background:#000d;display:none;flex-direction:column;gap:14px;justify-content:center;padding:32px;text-align:center}
 .alt{background:#444}
 #side{width:300px}
+.touch #side,.touch #cam,.touch .mac{display:none}.touch.demo #side{display:block}
 #side h1{font-size:20px;margin:0 0 8px}#side ol{padding-left:20px}#side li{margin:6px 0}
 #truth{background:#23282b;border-radius:10px;padding:12px;margin:14px 0}
 a{color:#6cb6ff}
@@ -66,11 +67,12 @@ a{color:#6cb6ff}
     <b>TreeMeasure</b>
     <button id="go">Start camera and tilt sensor</button>
     <button id="demo" class="alt">Try the simulated tree</button>
+    <small>Port of <a href="https://github.com/pooyansobhani1981/TreeMeasure">TreeMeasure</a> by pooyansobhani1981, MIT License.</small>
   </div>
 </div>
 <div id="side">
   <h1>Simulated tree</h1>
-  A Mac has no tilt sensor, so drag the picture up or down (or use the ↑ ↓ keys) to tilt the "phone".
+  <span class="mac">A Mac has no tilt sensor, so this is a practice tree. </span>Drag the picture up or down<span class="mac"> (or use the ↑ ↓ keys)</span> to tilt the "phone".
   <ol>
     <li>Put the red + where the trunk meets the ground, press SET BASE.</li>
     <li>Put the red + on the very top of the tree, press SET TOP.</li>
@@ -165,7 +167,7 @@ $('go').onclick=async()=>{
       const s=isIOS?-1:1;onGravity(s*a.x,s*a.y,s*a.z)});   // iOS reports gravity with the opposite sign
   }catch(e){toast(e.name==='NotAllowedError'?'Camera permission required':e.message)}
 };
-$('demo').onclick=()=>$('start').style.display='none';
+$('demo').onclick=()=>{$('start').style.display='none';document.body.classList.add('demo')};
 $('cam').onclick=()=>camera().catch(e=>toast(e.name==='NotAllowedError'?'Camera permission required':e.message));
 
 $('base').onclick=setBase;$('topb').onclick=setTop;
@@ -173,7 +175,8 @@ $('seek').oninput=()=>{touched=true;lines();update()};
 $('fix').onchange=lines;$('h').oninput=draw;
 addEventListener('resize',()=>{draw();lines();update()});
 $('truth').innerHTML=`<b>True size</b><br>Distance ${TREE.d.toFixed(2)} m<br>Height ${TREE.h.toFixed(2)} m<br>Trunk (DBH) ${(TREE.dbh*100).toFixed(1)} cm<br>Volume ${(Math.PI/4*TREE.dbh**2*TREE.h*FORM).toFixed(3)} m³`;
-if(matchMedia('(pointer:coarse)').matches) $('start').style.display='flex';
+// Phones start with the camera screen; the panel for the simulated tree only shows if it is chosen
+if(isIOS||matchMedia('(pointer:coarse)').matches){document.body.classList.add('touch');$('start').style.display='flex'}
 lines();setPitch(0);
 </script>
 </body>
