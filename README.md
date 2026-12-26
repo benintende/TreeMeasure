@@ -2,6 +2,10 @@
 👉 **[Click here to download TreeMeasure v1.0.0 (.apk)](https://github.com/pooyansobhani1981/TreeMeasure/releases/download/v1.0.0/TreeMeasure-v1.0.apk)**
 
 
+## 💻 Mac and iPhone (web port)
+This fork adds a browser version in [`web/`](web/README.md). The Android app is unchanged.
+
+
 # 🌲 TreeMeasure (Open Source)
 
 TreeMeasure is a 100% offline, open-source Android application designed for foresters, researchers, and nature enthusiasts to measure tree height, Diameter at Breast Height (DBH), and wood volume using only a smartphone—without needing clinometers, hypsometers, measuring tapes, or an internet connection.
